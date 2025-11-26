@@ -1,23 +1,33 @@
 <nav>
-  <h1 class="text-2xl font-bold text-cyan-400">Jake Egbert</h1>
-  <ul class="flex gap-6">
-    <li><a href="/" class="hover:text-cyan-400">Home</a></li>
-    <li><a href="/projects" class="hover:text-cyan-400">Projects</a></li>
-    <li><a href="/about" class="hover:text-cyan-400">About</a></li>
-  </ul>
+  <h2>Jacob Egbert</h2>
+  <div>
+    <a href="/">Home</a>
+    <a href="/projects">Projects</a>
+    <a href="/about">About</a>
+  </div>
 </nav>
 
 <style lang="scss">
   nav {
     display: flex;
+    width: 100%;
     justify-content: space-between;
     align-items: center;
-    background-color: rgb(45, 44, 44);
+    background-color: #191919;
+    color: white;
 
-    ul {
+    h2 {
+      color: #fff;
+    }
+
+    div {
       display: flex;
-      gap: 6px;
-      list-style: none;
+      gap: 10px;
+  
+      a:hover {
+        text-decoration: underline;
+        transform: scale(0.97);
+      }
     }
   }
 </style>

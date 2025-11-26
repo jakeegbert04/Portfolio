@@ -1,20 +1,26 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.astro";
-import Footer from "../components/Footer.astro";
 ---
 <BaseLayout title="Home">
   <Fragment slot="header"><Header /></Fragment>
 
-  <section class="text-center mt-16">
-    <h2 class="text-4xl font-bold mb-4">Hey, I'm Jake 👋</h2>
-    <p class="text-lg text-gray-400 mb-8">
-      I'm a web developer who loves building clean, interactive, and fast web experiences.
-    </p>
-    <a href="/projects" class="px-6 py-3 bg-cyan-500 hover:bg-cyan-400 text-gray-950 rounded-xl font-semibold">
+  <section>
+    <h2>Hey, I'm Jacob Egbert!</h2>
+    <h4>Scroll down to see more</h4>
+    <a href="/projects">
       View My Work
     </a>
   </section>
 
-  <Fragment slot="footer"><Footer /></Fragment>
 </BaseLayout>
+
+<style lang="scss">
+  section {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+</style>

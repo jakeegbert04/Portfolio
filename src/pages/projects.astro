@@ -1,7 +1,6 @@
 --- 
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.astro";
-import Footer from "../components/Footer.astro";
 import { getCollection } from "astro:content";
 
 const projects = await getCollection("projects");
@@ -10,23 +9,21 @@ console.log(projects)
 <BaseLayout title="Projects">
   <Header slot="header" />
 
-  <h2 class="text-3xl font-bold mb-8">My Projects</h2>
-  <div class="grid md:grid-cols-2 gap-8">
+  <h2>My Projects</h2>
+  <div>
     {projects.map((proj) => (
       <a
         href={proj.data.link ?? "#"}
-        class="bg-gray-800 p-6 rounded-xl hover:bg-gray-700 transition-colors"
         target={proj.data.link ? "_blank" : undefined}
         rel={proj.data.link ? "noopener noreferrer" : undefined}
       >
-        <h3 class="text-xl font-semibold text-cyan-400">{proj.data.title}</h3>
-        <p class="text-gray-400 mt-2">{proj.data.description}</p>
-        <p class="text-sm mt-3 text-gray-500">
+        <h3>{proj.data.title}</h3>
+        <p>{proj.data.description}</p>
+        <p>
           Tech: {Array.isArray(proj.data.tech) ? proj.data.tech.join(", ") : (proj.data.tech ?? "—")}
         </p>
       </a>
     ))}
   </div>
 
-  <Footer slot="footer" />
 </BaseLayout>
